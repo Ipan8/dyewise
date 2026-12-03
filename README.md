@@ -42,8 +42,9 @@ docs/
   STRATEGY.md        # full strategy (rules, winners, angle, plan)
   DEMO-SCRIPT.md     # 2–4 min demo video script
 assets/
+  photos/            # real Landoo product photos
   screenshots/       # Devpost screenshots
-  shirts/            # photos of real Landoo tie-dye shirts
+  videos/            # real Landoo process/product videos
 ```
 
 ## Build status
