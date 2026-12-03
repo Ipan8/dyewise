@@ -1,0 +1,16 @@
+# Secrets & local config — never commit
+.env
+.env.*
+!.env.example
+
+# Dependencies / tooling
+node_modules/
+.DS_Store
+
+# Build outputs
+dist/
+.vercel/
+
+# Editor
+.vscode/
+*.swp

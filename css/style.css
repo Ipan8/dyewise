@@ -1,0 +1,232 @@
+/* DyeWise — design system (day 1). Warm craft aesthetic, mobile-first. */
+:root {
+  --bg: #FAF6EF;
+  --card: #FFFFFF;
+  --ink: #2E2620;
+  --muted: #7A6F63;
+  --line: #E7DECC;
+  --accent: #1B6CA8;
+  --accent-soft: #E3F0F7;
+  --terra: #C0392B;
+  --terra-soft: #F9E8E4;
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(46, 38, 32, 0.07);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 48px; }
+
+/* ---------- header ---------- */
+header.top {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px;
+  padding: 28px 0 8px;
+}
+header.top h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.4rem; letter-spacing: -0.5px; margin: 0;
+}
+header.top h1 span { color: var(--accent); }
+.badge {
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
+  background: var(--terra); color: #fff; border-radius: 999px; padding: 4px 12px;
+  text-transform: uppercase;
+}
+.tagline { margin: 0 0 4px; color: var(--muted); font-size: 1.05rem; }
+.hero {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 18px; margin: 14px 0 20px; box-shadow: var(--shadow);
+}
+.hero p { margin: 0; }
+.hero strong { color: var(--terra); }
+
+/* ---------- layout ---------- */
+.grid {
+  display: grid; gap: 20px;
+  grid-template-columns: 380px 1fr;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  /* minmax(0, 1fr) + min-width: 0 = perbaikan grid-blowout (ditemukan saat
+   * verifikasi day-3): "1fr" berarti minmax(auto, 1fr) — track tidak bisa
+   * menyusut di bawah min-content terbesar di dalamnya, sehingga di layar
+   * 390 px kolom melebar ke 435 px dan halaman terpotong di kanan.
+   * Dengan minmax(0, 1fr) semua konten muat (docScroll 375 = viewport
+   * minus scrollbar, 0 elemen overflow — terverifikasi via CDP). */
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid > div { min-width: 0; }
+  header.top h1 { font-size: 2rem; }
+}
+
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.card h2 { font-size: 1.05rem; margin: 0 0 12px; }
+.card h3 { font-size: 1rem; margin: 0 0 10px; }
+.muted { color: var(--muted); font-size: 0.88rem; }
+.fineprint { color: var(--muted); font-size: 0.8rem; margin: 10px 0 0; }
+
+/* ---------- controls ---------- */
+label.field { display: block; font-weight: 600; font-size: 0.92rem; margin: 14px 0 6px; }
+label.field:first-child { margin-top: 0; }
+textarea, input[type="text"] {
+  width: 100%; border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 12px; font: inherit; background: #FFFDF8; color: var(--ink);
+}
+textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+textarea#brief { min-height: 64px; resize: vertical; }
+.hint { font-size: 0.82rem; color: var(--muted); margin: 4px 0 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: 1px solid var(--line); background: #FFFDF8; color: var(--ink);
+  border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 0.92rem;
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--accent); }
+.chip.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+
+.swatch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.swatch-btn {
+  border: 1px solid var(--line); background: #FFFDF8; border-radius: 10px;
+  padding: 6px; cursor: pointer; font: inherit;
+}
+.swatch-btn span { display: block; height: 18px; border-radius: 4px; margin-bottom: 2px; }
+.swatch-btn span + span { margin-top: -14px; height: 14px; opacity: 0.85; }
+.swatch-btn em { display: block; font-style: normal; font-size: 0.72rem; line-height: 1.2; margin-top: 4px; }
+.swatch-btn.active { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.slider-row { display: flex; align-items: center; gap: 12px; }
+.slider-row input[type="range"] { flex: 1; accent-color: var(--accent); }
+.slider-row output { font-weight: 700; min-width: 44px; text-align: right; }
+
+.btn {
+  display: inline-block; border: none; border-radius: 10px; padding: 11px 18px;
+  font: inherit; font-weight: 700; cursor: pointer; text-align: center;
+}
+.btn.primary { background: var(--accent); color: #fff; width: 100%; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.ghost { background: #FFFDF8; border: 1px solid var(--line); color: var(--ink); }
+.btn.ghost:hover { border-color: var(--accent); }
+.btn.small { padding: 7px 12px; font-size: 0.9rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+.upload { margin-top: 6px; }
+.upload input[type="file"] { font: inherit; font-size: 0.9rem; width: 100%; }
+.photo-note { font-size: 0.85rem; color: var(--accent); margin: 6px 0 0; min-height: 1.1em; }
+
+/* ---------- preview ---------- */
+.mockup-wrap { text-align: center; }
+canvas#mockup { width: 100%; max-width: 560px; height: auto; border-radius: var(--radius); }
+.design-meta { margin: 10px 0 0; font-size: 0.95rem; }
+.pill {
+  background: var(--accent-soft); color: var(--accent); border-radius: 999px;
+  padding: 2px 10px; font-size: 0.8rem; font-weight: 700;
+}
+
+/* ---------- recipe card ---------- */
+.ingredients { list-style: none; margin: 0; padding: 0; }
+.ingredients li {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 0; border-bottom: 1px dashed var(--line);
+}
+.ingredients li:last-child { border-bottom: none; }
+.swatch { width: 20px; height: 20px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.15); flex: none; }
+.swatch.aux { background: repeating-linear-gradient(45deg, #E7DECC, #E7DECC 3px, #FFFDF8 3px, #FFFDF8 6px); }
+.rname { flex: 1; }
+.rgrams, .rcost { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rcost { font-weight: 600; }
+.costline {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 10px 0 0; margin-top: 8px; border-top: 2px solid var(--line);
+}
+.costline.sub { border-top: none; padding-top: 2px; color: var(--muted); }
+.costline strong { font-size: 1.1rem; }
+ol.steps { margin: 14px 0 0; padding-left: 0; list-style: none; counter-reset: step; }
+ol.steps li { margin-bottom: 8px; padding-left: 26px; position: relative; }
+ol.steps li b { position: absolute; left: 0; color: var(--accent); }
+
+/* ---------- listing copy ---------- */
+textarea.listing { min-height: 190px; font-size: 0.9rem; background: #FFFDF8; }
+.listing-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 6px; }
+.listing-head:first-of-type { margin-top: 0; }
+.listing-head span { font-weight: 600; font-size: 0.92rem; }
+
+/* ---------- footer ---------- */
+footer {
+  margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.88rem;
+}
+footer p { margin: 4px 0; }
+
+/* ---------- size select ---------- */
+select.select {
+  width: 100%; padding: 10px 12px; font: inherit; color: var(--ink);
+  background: #FFFDF8; border: 1px solid var(--line); border-radius: 10px;
+}
+.fineprint.notes { color: var(--muted); font-size: 0.85rem; }
+
+/* ---------- AI layer (day 3) ---------- */
+.ai-status {
+  font-size: 0.85rem; color: var(--accent); background: var(--accent-soft);
+  border-radius: 8px; padding: 8px 10px; margin: 10px 0 0; min-height: 1.1em;
+}
+.ai-status.error { color: var(--terra); background: var(--terra-soft); }
+.key-row { display: flex; gap: 8px; }
+.key-row input[type="password"] {
+  flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 12px; font: inherit; background: #FFFDF8; color: var(--ink);
+}
+.key-row input[type="password"]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ai-preview {
+  width: 100%; max-width: 560px; height: auto;
+  border-radius: var(--radius); border: 1px solid var(--line);
+}
+
+/* ---------- saved designs gallery (day 4) ---------- */
+.gallery {
+  display: grid;
+  /* minmax(0, 1fr) + min-width: 0 everywhere below: same grid-blowout fix
+   * as day-3 — at 360 px the cards must shrink, never push the page wide. */
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+.gallery-item {
+  min-width: 0;
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  background: #FFFDF8; padding: 8px;
+}
+.gallery-thumb { width: 100%; height: auto; display: block; border-radius: 8px; }
+.gallery-swatches { display: flex; gap: 3px; margin: 8px 0 4px; }
+.gallery-swatches span { flex: 1; min-width: 0; height: 12px; border-radius: 3px; }
+.gallery-name {
+  font-weight: 700; font-size: 0.88rem; line-height: 1.25;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.gallery-meta { font-size: 0.78rem; margin: 2px 0 8px; }
+.gallery-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.gallery-actions .btn.small { padding: 5px 9px; font-size: 0.82rem; }
+.btn.danger { color: var(--terra); border-color: #E8B4AC; }
+.btn.danger:hover { border-color: var(--terra); }
+
+/* ---------- print: recipe card only ---------- */
+@media print {
+  body { background: #fff; font-size: 12pt; }
+  .wrap { max-width: none; padding: 0; }
+  header.top, .tagline, .hero, .grid > div:first-child, footer,
+  .mockup-wrap, .listing-card, .btn-row, #printRecipeBtn, #copyRecipeBtn { display: none !important; }
+  .grid { display: block; }
+  .card { border: none; box-shadow: none; padding: 0; }
+  .card h2::before { content: "DyeWise — "; }
+}

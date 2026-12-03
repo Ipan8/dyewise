@@ -1,0 +1,19 @@
+{
+  "name": "slay-hacks-2026",
+  "version": "1.0.0",
+  "description": "**SLAY HACKS 2026** (Devpost) — https://slayy-hacks.devpost.com/ Solo entry by Ipan8. Status: SCAFFOLDING (strategy approved, prebuild-gate PASS 1 Des 2026). Build window: 1–7 Des 2026. Submit target: 7 Des 2026 before 12:00 WIB (deadline 8 Des 05:00 WIB).",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}
