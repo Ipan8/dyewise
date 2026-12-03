@@ -55,7 +55,7 @@ function readJsonBody(req) {
       if (typeof req.body === 'object') return resolve(req.body);
       if (typeof req.body === 'string') {
         try { return resolve(JSON.parse(req.body)); }
-        catch (e) { return reject(new Error('Body bukan JSON yang valid.')); }
+        catch (e) { return reject(new Error('Body is not valid JSON.')); }
       }
     }
     var chunks = [];
@@ -67,11 +67,11 @@ function readJsonBody(req) {
       chunks.push(chunk);
     });
     req.on('end', function () {
-      if (tooBig) return reject(new Error('Body terlalu besar (maks 4 MB).'));
+      if (tooBig) return reject(new Error('Body too large (max 4 MB).'));
       try {
         resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')));
       } catch (e) {
-        reject(new Error('Body bukan JSON yang valid.'));
+        reject(new Error('Body is not valid JSON.'));
       }
     });
     req.on('error', function (err) { reject(err); });
@@ -88,27 +88,27 @@ function validGenerateBody(body) {
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
-    res.status(405).json({ error: 'Method tidak diizinkan — pakai POST.' });
+    res.status(405).json({ error: 'Method not allowed — use POST.' });
     return;
   }
   var key = process.env.GEMINI_API_KEY;
   if (!key) {
-    res.status(503).json({ error: 'AI proxy belum dikonfigurasi (GEMINI_API_KEY tidak ada di server).' });
+    res.status(503).json({ error: 'AI proxy not configured (GEMINI_API_KEY missing on the server).' });
     return;
   }
   if (rateLimited(clientIp(req))) {
-    res.status(429).json({ error: 'Terlalu banyak permintaan — coba lagi sebentar lagi.' });
+    res.status(429).json({ error: 'Too many requests — try again in a moment.' });
     return;
   }
   var body;
   try {
     body = await readJsonBody(req);
   } catch (e) {
-    res.status(400).json({ error: e && e.message ? e.message : 'Body tidak bisa dibaca.' });
+    res.status(400).json({ error: e && e.message ? e.message : 'Body could not be read.' });
     return;
   }
   if (!validGenerateBody(body)) {
-    res.status(400).json({ error: 'Body harus berisi contents (array generateContent Gemini).' });
+    res.status(400).json({ error: 'Body must contain contents (a Gemini generateContent array).' });
     return;
   }
   /* Only forward the fields Gemini needs — never forward anything else
@@ -142,7 +142,7 @@ module.exports = async function handler(req, res) {
     if (e && e.name === 'AbortError') {
       res.status(504).json({ error: 'Gemini timeout (' + UPSTREAM_TIMEOUT_MS + ' ms).' });
     } else {
-      res.status(502).json({ error: 'Gagal menghubungi Gemini: ' + (e && e.message ? e.message : 'error') });
+      res.status(502).json({ error: 'Failed to reach Gemini: ' + (e && e.message ? e.message : 'error') });
     }
   } finally {
     clearTimeout(timer);

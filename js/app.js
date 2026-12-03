@@ -13,7 +13,7 @@
   var SV = window.DyeWiseSave;
 
   var state = {
-    brief: 'nuansa laut, tenang, untuk kemeja',
+    brief: 'ocean shades, calm, for a shirt',
     technique: 'spiral',
     palette: P.paletteById('ocean'),
     seed: Math.floor(Math.random() * 1e9),
@@ -47,13 +47,13 @@
     var palette = currentPalette();
     var prompt = AI.pollinationsPrompt(state.brief, palette, state.technique);
     var url = AI.pollinationsUrl(prompt, { seed: state.seed % 100000 });
-    els.aiPreviewNote.textContent = 'Memuat preview AI…';
+    els.aiPreviewNote.textContent = 'Loading AI preview…';
     els.aiPreviewImg.hidden = false;
     els.aiPreviewImg.onload = function () {
-      els.aiPreviewNote.textContent = 'Preview AI dari Pollinations (model flux) — alternatif dari pola prosedural di atas.';
+      els.aiPreviewNote.textContent = 'AI preview from Pollinations (flux model) — an alternative to the procedural pattern above.';
     };
     els.aiPreviewImg.onerror = function () {
-      els.aiPreviewNote.textContent = 'Preview AI gagal dimuat — cek koneksi internet, lalu coba lagi.';
+      els.aiPreviewNote.textContent = 'AI preview failed to load — check your internet connection, then try again.';
     };
     els.aiPreviewImg.src = url;
   }
@@ -81,9 +81,9 @@
 
     var tech = recipe.technique;
     els.designMeta.innerHTML =
-      '<strong>' + escapeHtml(tech.name_id) + '</strong> · ' + escapeHtml(palette.name) +
+      '<strong>' + escapeHtml(tech.name_en) + '</strong> · ' + escapeHtml(palette.name) +
       ' · ' + escapeHtml(palette.mood) +
-      ' · rendam ' + tech.soak_hours.min + '–' + tech.soak_hours.max + ' jam' +
+      ' · soak ' + tech.soak_hours.min + '–' + tech.soak_hours.max + ' h' +
       (state.aiPalette ? ' · <span class="pill">✦ AI Gemini</span>' : '') +
       ' · <span class="muted">seed #' + state.seed + '</span>';
   }
@@ -91,13 +91,13 @@
   function renderRecipe(recipe) {
     var rows = recipe.colors.map(function (c) {
       return '<li><span class="swatch" style="background:' + c.hex + '"></span>' +
-        '<span class="rname">' + escapeHtml(c.name_id) + '</span>' +
+        '<span class="rname">' + escapeHtml(c.name_en) + '</span>' +
         '<span class="rgrams">' + c.grams + ' g</span>' +
         '<span class="rcost">' + R.formatIDR(c.cost_idr) + '</span></li>';
     }).join('');
     var aux = recipe.auxiliaries.map(function (a) {
       return '<li><span class="swatch aux"></span>' +
-        '<span class="rname">' + escapeHtml(a.name_id) + '</span>' +
+        '<span class="rname">' + escapeHtml(a.name_en) + '</span>' +
         '<span class="rgrams">' + a.grams + ' g</span>' +
         '<span class="rcost">' + R.formatIDR(a.cost_idr) + '</span></li>';
     }).join('');
@@ -106,15 +106,15 @@
     }).join('');
 
     els.recipeCard.innerHTML =
-      '<h3>Resep Pewarna <span class="pill">' + escapeHtml(recipe.technique.name_id) + '</span></h3>' +
+      '<h3>Dye Recipe <span class="pill">' + escapeHtml(recipe.technique.name_en) + '</span></h3>' +
       '<ul class="ingredients">' + rows + aux + '</ul>' +
-      '<div class="costline"><span>Total biaya bahan</span><strong>' + recipe.totalCostFormatted + '</strong></div>' +
-      '<div class="costline sub"><span>Harga jual saran</span><strong>' + R.formatIDR(recipe.suggestedPriceIdr) + '</strong></div>' +
+      '<div class="costline"><span>Total material cost</span><strong>' + recipe.totalCostFormatted + '</strong></div>' +
+      '<div class="costline sub"><span>Suggested retail price</span><strong>' + R.formatIDR(recipe.suggestedPriceIdr) + '</strong></div>' +
       '<ol class="steps">' + steps + '</ol>' +
       '<p class="fineprint notes">' + recipe.notes.map(escapeHtml).join('<br>') + '</p>' +
-      '<p class="fineprint">Kaos katun ' + recipe.shirtWeightGrams + ' g (ukuran ' + recipe.shirtSize + ') · air ' +
-      recipe.soakWaterLiters + ' L rendam + ±' + Math.round(recipe.dyeWaterLiters * 1000) +
-      ' ml larutan pewarna · data: ' + (recipe.dataSource === 'json' ? 'data/dyes.json' : 'fallback bawaan') + '</p>';
+      '<p class="fineprint">Cotton tee ' + recipe.shirtWeightGrams + ' g (size ' + recipe.shirtSize + ') · ' +
+      recipe.soakWaterLiters + ' L soak water + ±' + Math.round(recipe.dyeWaterLiters * 1000) +
+      ' ml dye solution · data: ' + (recipe.dataSource === 'json' ? 'data/dyes.json' : 'built-in fallback') + '</p>';
   }
 
   function escapeHtml(s) {
@@ -185,17 +185,17 @@
     state.seed = Math.floor(Math.random() * 1e9);
     var key = AI.getStoredKey();
     setAiStatus(key
-      ? '✦ Gemini sedang berpikir… (kunci kamu)'
-      : '✦ Gemini sedang berpikir… (via server, tanpa kunci)');
+      ? '✦ Gemini is thinking… (your key)'
+      : '✦ Gemini is thinking… (via server, no key)');
     els.generateBtn.disabled = true;
     /* transport 'proxy' tries the server first and falls back to the stored
      * key when the server is down; with no key it is proxy-or-nothing. */
     AI.designFromBrief(state.brief, key, { transport: 'proxy' }).then(function (design) {
       els.generateBtn.disabled = false;
       applyAiDesign(design);
-      setAiStatus('✦ AI Gemini: palet "' + design.palette.name + '" + teknik ' + design.technique +
+      setAiStatus('✦ AI Gemini: palette "' + design.palette.name + '" + ' + design.technique +
         (design.techniqueReason ? ' — ' + design.techniqueReason : '') +
-        (key ? ' (kunci kamu)' : ' (via server)'));
+        (key ? ' (your key)' : ' (via server)'));
       syncChips();
       renderAll();
       loadAiPreview();
@@ -206,9 +206,9 @@
       state.technique = found.technique;
       state.aiPalette = null;
       state.aiListing = null;
-      setAiStatus('AI tidak tersedia (' + (err && err.message ? err.message : 'error') +
-        ') — pakai mode lokal. ' + (key ? 'Cek kunci / koneksi, lalu coba lagi.'
-          : 'Coba lagi sebentar lagi, atau tambah kunci Gemini sendiri di bawah.'), true);
+      setAiStatus('AI unavailable (' + (err && err.message ? err.message : 'error') +
+        ') — using local mode. ' + (key ? 'Check your key / connection, then try again.'
+          : 'Try again in a moment, or add your own Gemini key below.'), true);
       syncChips();
       renderAll();
       loadAiPreview();
@@ -224,12 +224,12 @@
         state.photoPalette = pal;
         state.aiPalette = null;
         state.aiListing = null;
-        els.photoNote.textContent = 'Palet diambil dari foto: ' + pal.colors.join(' · ');
+        els.photoNote.textContent = 'Palette taken from photo: ' + pal.colors.join(' · ');
         syncChips();
         renderAll();
         loadAiPreview();
       } else {
-        els.photoNote.textContent = 'Tidak bisa membaca warna dari foto ini — coba foto lain yang lebih berwarna.';
+        els.photoNote.textContent = 'Could not read colours from this photo — try a more colourful photo.';
       }
     };
     img.src = dataUrl;
@@ -241,18 +241,18 @@
     reader.onload = function (e) {
       var dataUrl = e.target.result;
       var key = AI.getStoredKey();
-      els.photoNote.textContent = '✦ Gemini sedang membaca foto…';
+      els.photoNote.textContent = '✦ Gemini is reading the photo…';
       /* Same as Generate: proxy first (falls back to the stored key), and
        * local colour extraction when AI is unavailable. */
       AI.describePhoto(dataUrl, key, { transport: 'proxy' }).then(function (design) {
         applyAiDesign(design);
-        els.photoNote.textContent = 'Palet AI dari foto: ' + design.palette.colors.join(' · ');
-        setAiStatus('✦ AI Gemini membaca foto: palet "' + design.palette.name + '" + teknik ' + design.technique + '.');
+        els.photoNote.textContent = 'AI palette from photo: ' + design.palette.colors.join(' · ');
+        setAiStatus('✦ AI Gemini read the photo: palette "' + design.palette.name + '" + ' + design.technique + '.');
         syncChips();
         renderAll();
         loadAiPreview();
       }).catch(function () {
-        els.photoNote.textContent = 'AI tidak tersedia — pakai ekstraksi warna lokal.';
+        els.photoNote.textContent = 'AI unavailable — using local colour extraction.';
         extractLocalPhoto(dataUrl);
       });
     };
@@ -324,23 +324,23 @@
       var meta = document.createElement('div');
       meta.className = 'gallery-meta muted';
       var techName = { spiral: 'Spiral', bullseye: 'Bullseye', stripes: 'Stripes', crumple: 'Crumple', shibori: 'Shibori' }[d.technique] || d.technique;
-      meta.textContent = techName + ' · ' + new Date(d.savedAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+      meta.textContent = techName + ' · ' + new Date(d.savedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
       var row = document.createElement('div');
       row.className = 'gallery-actions';
       var loadBtn = document.createElement('button');
-      loadBtn.type = 'button'; loadBtn.className = 'btn ghost small'; loadBtn.textContent = 'Buka';
+      loadBtn.type = 'button'; loadBtn.className = 'btn ghost small'; loadBtn.textContent = 'Open';
       loadBtn.addEventListener('click', function () {
         applySavedDesign(d);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
       var shareBtn = document.createElement('button');
-      shareBtn.type = 'button'; shareBtn.className = 'btn ghost small'; shareBtn.textContent = 'Bagikan';
+      shareBtn.type = 'button'; shareBtn.className = 'btn ghost small'; shareBtn.textContent = 'Share';
       shareBtn.addEventListener('click', function () {
         var url = SV.encodeShareUrl(window.location.href, d);
         if (url) copyText(url, shareBtn, 'link');
       });
       var delBtn = document.createElement('button');
-      delBtn.type = 'button'; delBtn.className = 'btn ghost small danger'; delBtn.textContent = 'Hapus';
+      delBtn.type = 'button'; delBtn.className = 'btn ghost small danger'; delBtn.textContent = 'Delete';
       delBtn.addEventListener('click', function () {
         SV.removeSaved(window.localStorage, d.id);
         renderGallery();
@@ -354,25 +354,25 @@
 
   function saveCurrentDesign() {
     var d = currentDesignObject();
-    if (!d) { els.saveNote.textContent = 'Desain saat ini tidak bisa disimpan.'; return; }
+    if (!d) { els.saveNote.textContent = 'Current design cannot be saved.'; return; }
     var list = SV.addSaved(window.localStorage, d);
     renderGallery();
-    els.saveNote.textContent = 'Desain "' + d.palette.name + '" tersimpan ✓ (' + list.length + '/' + SV.MAX_SAVED + ' di galeri).';
+    els.saveNote.textContent = 'Design "' + d.palette.name + '" saved ✓ (' + list.length + '/' + SV.MAX_SAVED + ' in gallery).';
   }
 
   function shareCurrentDesign() {
     var d = currentDesignObject();
-    if (!d) { els.saveNote.textContent = 'Desain saat ini tidak bisa dibagikan.'; return; }
+    if (!d) { els.saveNote.textContent = 'Current design cannot be shared.'; return; }
     var url = SV.encodeShareUrl(window.location.href, d);
-    if (!url) { els.saveNote.textContent = 'Link bagikan gagal dibuat.'; return; }
+    if (!url) { els.saveNote.textContent = 'Share link failed to create.'; return; }
     copyText(url, els.shareDesignBtn, 'link');
-    els.saveNote.textContent = 'Link desain disalin ✓ — buka link itu di browser mana pun untuk memuat desain ini.';
+    els.saveNote.textContent = 'Design link copied ✓ — open that link in any browser to load this design.';
   }
 
   function copyText(text, btn, label) {
     function done() {
       var old = btn.textContent;
-      btn.textContent = 'Disalin ✓';
+      btn.textContent = 'Copied ✓';
       setTimeout(function () { btn.textContent = old; }, 1600);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -390,22 +390,22 @@
     buildTechniqueButtons();
     buildPaletteButtons();
     if (AI.hasKey()) {
-      els.geminiKey.placeholder = 'Kunci tersimpan ✓ — isi lagi untuk mengganti';
-      setAiStatus('Kunci Gemini tersimpan di browser ini ✓ — Generate akan memakai AI.');
+      els.geminiKey.placeholder = 'Key saved ✓ — type again to replace';
+      setAiStatus('Gemini key saved in this browser ✓ — Generate will use AI.');
     }
     els.saveKeyBtn.addEventListener('click', function () {
       var v = els.geminiKey.value.trim();
       if (!v) {
-        setAiStatus('Isi kunci Gemini dulu (gratis dari Google AI Studio — link di bawah kolom).', true);
+        setAiStatus('Enter your Gemini key first (free from Google AI Studio — link under the field).', true);
         return;
       }
       if (!AI.setStoredKey(v)) {
-        setAiStatus('Browser menolak menyimpan kunci (mode privat?) — kunci hanya berlaku untuk sesi ini.', true);
+        setAiStatus('Browser refused to save the key (private mode?) — the key only applies to this session.', true);
         return;
       }
       els.geminiKey.value = '';
-      els.geminiKey.placeholder = 'Kunci tersimpan ✓ — isi lagi untuk mengganti';
-      setAiStatus('Kunci Gemini tersimpan ✓ — Generate berikutnya akan memakai AI.');
+      els.geminiKey.placeholder = 'Key saved ✓ — type again to replace';
+      setAiStatus('Gemini key saved ✓ — the next Generate will use AI.');
     });
     els.clearKeyBtn.addEventListener('click', function () {
       AI.setStoredKey('');
@@ -413,7 +413,7 @@
       els.geminiKey.placeholder = 'AIza…';
       state.aiPalette = null;
       state.aiListing = null;
-      setAiStatus('Kunci Gemini dihapus — kembali ke mode lokal.');
+      setAiStatus('Gemini key deleted — back to local mode.');
       syncChips();
       renderAll();
     });
@@ -460,13 +460,13 @@
     els.clearGalleryBtn.addEventListener('click', function () {
       SV.clearSaved(window.localStorage);
       renderGallery();
-      els.saveNote.textContent = 'Semua desain tersimpan dihapus.';
+      els.saveNote.textContent = 'All saved designs deleted.';
     });
     /* Shared design via #d=... link: apply it once on load (validated). */
     var shared = SV.decodeShareHash(window.location.hash);
     if (shared) {
       applySavedDesign(shared);
-      els.saveNote.textContent = 'Desain dari link dibagikan ✓ — tekan “💾 Simpan desain” untuk menyimpannya di galeri kamu.';
+      els.saveNote.textContent = 'Shared design loaded ✓ — press “💾 Save design” to keep it in your gallery.';
     }
     renderGallery();
     R.loadData().then(function () { renderAll(); });

@@ -40,7 +40,7 @@
       technique: state.technique,
       palette: {
         id: state.palette.id || 'custom',
-        name: (state.palette.name || 'Desain').slice(0, 40),
+        name: (state.palette.name || 'Design').slice(0, 40),
         mood: (state.palette.mood || '').slice(0, 80),
         colors: colors
       },

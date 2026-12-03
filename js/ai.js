@@ -1,11 +1,11 @@
 /* DyeWise — AI layer (day 3): Gemini 3 Flash + Pollinations fallback.
  *
  * What it does:
- *  - designFromBrief(brief, apiKey): brief bebas -> palette + teknik lipat +
- *    copy listing ID/EN, via Gemini 3 Flash (strict JSON, validated).
- *  - describePhoto(dataUrl, apiKey): foto inspirasi -> palette + teknik,
+ *  - designFromBrief(brief, apiKey): free brief -> palette + fold technique +
+ *    listing copy ID/EN, via Gemini 3 Flash (strict JSON, validated).
+ *  - describePhoto(dataUrl, apiKey): inspiration photo -> palette + technique,
  *    via Gemini vision (inline image data).
- *  - pollinationsUrl(prompt): preview gambar alternatif tanpa key.
+ *  - pollinationsUrl(prompt): alternative image preview, no key needed.
  *
  * Key handling (no key is ever committed or shipped in this file):
  *  - In the browser the key comes from window.DYEWISE_GEMINI_KEY, or from
@@ -36,29 +36,29 @@
 
   var TECHNIQUE_IDS = ['spiral', 'bullseye', 'stripes', 'crumple', 'shibori'];
   var TECHNIQUE_NAMES = {
-    spiral: 'Spiral', bullseye: 'Bullseye (Mata Sapi)', stripes: 'Stripes (Garis)',
-    crumple: 'Crumple (Remas)', shibori: 'Shibori Itajime'
+    spiral: 'Spiral', bullseye: 'Bullseye', stripes: 'Stripes',
+    crumple: 'Crumple', shibori: 'Shibori Itajime'
   };
 
   /* Dye table mirrored from data/dyes.json — the prompt tells Gemini to pick
    * colours close to these hexes so the recipe engine can name real dyes
    * (with real IDR prices) instead of inventing colours we cannot mix. */
   var DEFAULT_DYES = [
-    { name_id: 'Biru Laut', hex: '#1B6CA8' },
-    { name_id: 'Toska', hex: '#1ABC9C' },
-    { name_id: 'Indigo', hex: '#2C3E70' },
-    { name_id: 'Hijau Daun', hex: '#2E8B57' },
-    { name_id: 'Kuning Lemon', hex: '#F4D03F' },
-    { name_id: 'Oranye Senja', hex: '#E67E22' },
-    { name_id: 'Merah Terakota', hex: '#C0392B' },
-    { name_id: 'Merah Terang', hex: '#E63946' },
-    { name_id: 'Fuchsia', hex: '#D63384' },
-    { name_id: 'Merah Muda', hex: '#F06292' },
-    { name_id: 'Ungu Lavender', hex: '#8E44AD' },
-    { name_id: 'Biru Royal', hex: '#1E40AF' },
-    { name_id: 'Kuning Emas', hex: '#F2A007' },
-    { name_id: 'Coklat Tanah', hex: '#8D6E63' },
-    { name_id: 'Hitam Arang', hex: '#2C2C2C' }
+    { name_id: 'Biru Laut', name_en: 'Ocean Blue', hex: '#1B6CA8' },
+    { name_id: 'Toska', name_en: 'Turquoise', hex: '#1ABC9C' },
+    { name_id: 'Indigo', name_en: 'Indigo', hex: '#2C3E70' },
+    { name_id: 'Hijau Daun', name_en: 'Leaf Green', hex: '#2E8B57' },
+    { name_id: 'Kuning Lemon', name_en: 'Lemon Yellow', hex: '#F4D03F' },
+    { name_id: 'Oranye Senja', name_en: 'Sunset Orange', hex: '#E67E22' },
+    { name_id: 'Merah Terakota', name_en: 'Terracotta', hex: '#C0392B' },
+    { name_id: 'Merah Terang', name_en: 'Bright Red', hex: '#E63946' },
+    { name_id: 'Fuchsia', name_en: 'Fuchsia', hex: '#D63384' },
+    { name_id: 'Merah Muda', name_en: 'Pink', hex: '#F06292' },
+    { name_id: 'Ungu Lavender', name_en: 'Lavender', hex: '#8E44AD' },
+    { name_id: 'Biru Royal', name_en: 'Royal Blue', hex: '#1E40AF' },
+    { name_id: 'Kuning Emas', name_en: 'Golden Yellow', hex: '#F2A007' },
+    { name_id: 'Coklat Tanah', name_en: 'Earth Brown', hex: '#8D6E63' },
+    { name_id: 'Hitam Arang', name_en: 'Charcoal', hex: '#2C2C2C' }
   ];
 
   /* ---------- pure helpers ---------- */
@@ -108,13 +108,13 @@
     var colors = normalizePalette(obj.colors);
     if (!colors) return null;
     var name = typeof obj.paletteName === 'string' && obj.paletteName.trim()
-      ? obj.paletteName.trim().slice(0, 40) : 'Desain AI';
+      ? obj.paletteName.trim().slice(0, 40) : 'AI Design';
     var mood = typeof obj.mood === 'string' ? obj.mood.trim().slice(0, 80) : '';
     function cleanListing(s) {
       return (typeof s === 'string' && s.trim().length > 20) ? s.trim().slice(0, 1200) : null;
     }
     return {
-      palette: { id: 'ai', name: name, mood: mood || 'dibuat oleh AI dari brief kamu', colors: colors },
+      palette: { id: 'ai', name: name, mood: mood || 'made by AI from your brief', colors: colors },
       technique: technique,
       techniqueReason: typeof obj.techniqueReason === 'string' ? obj.techniqueReason.slice(0, 200) : '',
       listingId: cleanListing(obj.listingId),
@@ -138,7 +138,7 @@
   }
 
   function dyeTableText() {
-    return DEFAULT_DYES.map(function (d) { return d.name_id + ' ' + d.hex; }).join(', ');
+    return DEFAULT_DYES.map(function (d) { return d.name_en + ' ' + d.hex; }).join(', ');
   }
 
   function techniqueText() {
@@ -148,49 +148,49 @@
   /* Strict-JSON prompt: brief -> palette + technique + listing copy. */
   function buildDesignPrompt(brief) {
     return [
-      'Kamu adalah desainer tie-dye untuk pengrajin tekstil mikro di Indonesia.',
-      'Dari brief pengguna di bawah, buat SATU desain tie-dye dan jawab HANYA dengan satu objek JSON valid (tanpa markdown, tanpa penjelasan di luar JSON).',
+      'You are a tie-dye designer for micro textile artisans in Indonesia.',
+      'From the user brief below, make ONE tie-dye design and answer ONLY with a single valid JSON object (no markdown, no explanation outside the JSON).',
       '',
-      'Brief pengguna: "' + (brief || '').trim() + '"',
+      'User brief: "' + (brief || '').trim() + '"',
       '',
-      'Pewarna yang tersedia (pakai hex sedekat mungkin dengan daftar ini supaya resep bisa memakai pewarna asli): ' + dyeTableText() + '.',
-      'Teknik lipat yang tersedia: ' + techniqueText() + '.',
+      'Available dyes (pick hexes as close as possible to this list so the recipe can use real dyes): ' + dyeTableText() + '.',
+      'Available fold techniques: ' + techniqueText() + '.',
       '',
-      'Format JSON yang wajib dipakai:',
+      'JSON format to use:',
       '{',
-      '  "paletteName": "nama palet singkat, contoh: Senja Pantai",',
-      '  "mood": "suasana desain dalam satu frasa pendek, contoh: hangat seperti senja di pantai",',
+      '  "paletteName": "short palette name, e.g. Beach Sunset",',
+      '  "mood": "the mood of the design in one short phrase, e.g. warm like a sunset at the beach",',
       '  "colors": ["#HEX", "#HEX", "#HEX"],',
-      '  "technique": "id teknik saja, PERSIS salah satu dari: spiral, bullseye, stripes, crumple, shibori — tanpa tambahan kata, tanpa tanda kurung",',
-      '  "techniqueReason": "satu kalimat kenapa teknik ini cocok untuk brief",',
-      '  "listingId": "copy listing toko Bahasa Indonesia, hangat dan jujur, sebut handmade, teknik, dan warna. Maksimal 700 karakter.",',
+      '  "technique": "the technique id only, EXACTLY one of: spiral, bullseye, stripes, crumple, shibori — no extra words, no parentheses",',
+      '  "techniqueReason": "one sentence why this technique fits the brief",',
+      '  "listingId": "shop listing copy in Bahasa Indonesia, warm and honest, mention handmade, technique, and colours. Max 700 characters.",',
       '  "listingEn": "English version of the listing copy, same content. Max 700 characters."',
       '}',
       '',
-      'Aturan: colors berisi 3-5 kode hex valid (#RRGGBB), minimal 2 warna pewarna (bukan putih #F5F1E8). Jangan sebut harga di listing (harga dihitung aplikasi). Jangan klaim bahan yang tidak ada (misalnya sutra) — kaos katun.'
+      'Rules: colors holds 3-5 valid hex codes (#RRGGBB), at least 2 dye colours (not white #F5F1E8). Do not mention prices in the listing (prices are computed by the app). Do not claim materials that are not there (e.g. silk) — cotton tees.'
     ].join('\n');
   }
 
   function buildPhotoPrompt() {
     return [
-      'Kamu adalah desainer tie-dye untuk pengrajin tekstil mikro di Indonesia.',
-      'Lihat foto inspirasi ini, lalu buat SATU desain tie-dye darinya dan jawab HANYA dengan satu objek JSON valid (tanpa markdown, tanpa penjelasan di luar JSON).',
+      'You are a tie-dye designer for micro textile artisans in Indonesia.',
+      'Look at this inspiration photo, then make ONE tie-dye design from it and answer ONLY with a single valid JSON object (no markdown, no explanation outside the JSON).',
       '',
-      'Pewarna yang tersedia (pakai hex sedekat mungkin dengan daftar ini): ' + dyeTableText() + '.',
-      'Teknik lipat yang tersedia: ' + techniqueText() + '.',
+      'Available dyes (pick hexes as close as possible to this list): ' + dyeTableText() + '.',
+      'Available fold techniques: ' + techniqueText() + '.',
       '',
-      'Format JSON yang wajib dipakai:',
+      'JSON format to use:',
       '{',
-      '  "paletteName": "nama palet singkat dari warna dominan foto",',
-      '  "mood": "suasana desain dalam satu frasa pendek",',
+      '  "paletteName": "short palette name from the dominant colours in the photo",',
+      '  "mood": "the mood of the design in one short phrase",',
       '  "colors": ["#HEX", "#HEX", "#HEX"],',
-      '  "technique": "id teknik saja, PERSIS salah satu dari: spiral, bullseye, stripes, crumple, shibori — tanpa tambahan kata, tanpa tanda kurung",',
-      '  "techniqueReason": "satu kalimat kenapa teknik ini cocok",',
-      '  "listingId": "copy listing toko Bahasa Indonesia, maksimal 700 karakter.",',
+      '  "technique": "the technique id only, EXACTLY one of: spiral, bullseye, stripes, crumple, shibori — no extra words, no parentheses",',
+      '  "techniqueReason": "one sentence why this technique fits",',
+      '  "listingId": "shop listing copy in Bahasa Indonesia, max 700 characters.",',
       '  "listingEn": "English version of the listing copy, max 700 characters."',
       '}',
       '',
-      'Aturan: colors berisi 3-5 kode hex valid, minimal 2 warna pewarna. Ekstrak warna DOMINAN dari foto (abaikan latar putih/abu-abu). Jangan sebut harga di listing.'
+      'Rules: colors holds 3-5 valid hex codes, at least 2 dye colours. Extract the DOMINANT colours from the photo (ignore white/grey backgrounds). Do not mention prices in the listing.'
     ].join('\n');
   }
 
@@ -232,14 +232,14 @@
     var cands = (data && data.candidates) || [];
     var partsOut = (cands[0] && cands[0].content && cands[0].content.parts) || [];
     var text = partsOut.map(function (p) { return p.text || ''; }).join('');
-    if (!text) throw new Error('Gemini mengembalikan jawaban kosong.');
+    if (!text) throw new Error('Gemini returned an empty answer.');
     return text;
   }
 
   /* Direct call to Google (needs the user's own key). */
   function callGemini(parts, apiKey, opts) {
     opts = opts || {};
-    if (!apiKey) return Promise.reject(new Error('API key Gemini belum diisi.'));
+    if (!apiKey) return Promise.reject(new Error('Gemini API key not set yet.'));
     var timeoutMs = opts.timeoutMs || 25000;
     /* Gemini 3 Flash "thinks" before answering and the thinking tokens eat
      * the output budget — a 1400-token cap truncated a full JSON reply at
@@ -335,7 +335,7 @@
   function designFromBrief(brief, apiKey, opts) {
     return callGeminiAuto([{ text: buildDesignPrompt(brief) }], apiKey, opts).then(function (text) {
       var design = parseDesignResponse(text);
-      if (!design) throw new Error('Respons Gemini tidak bisa diparse sebagai desain.');
+      if (!design) throw new Error('Gemini response could not be parsed as a design.');
       return design;
     });
   }
@@ -343,14 +343,14 @@
   /* Full flow: inspiration photo (data URL) -> validated design object. */
   function describePhoto(dataUrl, apiKey, opts) {
     var m = /^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/.exec(dataUrl || '');
-    if (!m) return Promise.reject(new Error('Foto bukan data URL gambar yang valid.'));
+    if (!m) return Promise.reject(new Error('Photo is not a valid image data URL.'));
     var parts = [
       { text: buildPhotoPrompt() },
       { inlineData: { mimeType: m[1], data: m[2] } }
     ];
     return callGeminiAuto(parts, apiKey, opts).then(function (text) {
       var design = parseDesignResponse(text);
-      if (!design) throw new Error('Respons Gemini (foto) tidak bisa diparse sebagai desain.');
+      if (!design) throw new Error('Gemini response (photo) could not be parsed as a design.');
       return design;
     });
   }

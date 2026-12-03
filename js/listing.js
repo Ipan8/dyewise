@@ -18,13 +18,19 @@
     var brief = (design.brief || '').trim();
     var colorNames = recipe.colors.map(function (c) { return c.name_id; }).join(', ');
     var colorNamesEn = recipe.colors.map(function (c) { return c.name_en; }).join(', ');
+    /* Palette display names are English by default (UI language); the
+     * Indonesian names live in name_id/mood_id so the ID listing stays
+     * fully Indonesian. AI/photo palettes have no _id variant — fall back
+     * to the English name/mood there. */
+    var palNameId = pal.name_id || pal.name;
+    var palMoodId = pal.mood_id || pal.mood;
     var price = fmtIDR(recipe.suggestedPriceIdr);
 
     var id = [
-      'KAOS TIE-DYE ' + tech.name_id.toUpperCase() + ' — ' + pal.name.toUpperCase(),
+      'KAOS TIE-DYE ' + tech.name_id.toUpperCase() + ' — ' + palNameId.toUpperCase(),
       '',
       'Dibuat manual (handmade) satu per satu — tidak ada dua kaos yang persis sama.',
-      brief ? 'Desain ini terinspirasi dari: "' + brief + '".' : 'Desain ' + pal.mood + '.',
+      brief ? 'Desain ini terinspirasi dari: "' + brief + '".' : 'Desain ' + palMoodId + '.',
       'Teknik lipat: ' + tech.name_id + ' · Warna: ' + colorNames + '.',
       'Bahan: kaos katun ' + recipe.shirtWeightGrams + ' g, pewarna reaktif (tahan luntur, aman dicuci).',
       'Perawatan: cuci dengan air dingin, jangan gunakan pemutih, jemur di tempat teduh.',

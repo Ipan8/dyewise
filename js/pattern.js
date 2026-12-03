@@ -57,14 +57,14 @@
 
   /* ---------- preset palettes ---------- */
   var PALETTES = [
-    { id: 'ocean',   name: 'Nuansa Laut',  mood: 'tenang seperti laut',            colors: ['#1B6CA8', '#1ABC9C', '#2C3E70', '#F5F1E8'] },
-    { id: 'sunset',  name: 'Senja',        mood: 'hangat seperti senja',           colors: ['#E67E22', '#C0392B', '#F4D03F', '#8E44AD'] },
-    { id: 'forest',  name: 'Hutan',        mood: 'segar seperti hutan',            colors: ['#2E8B57', '#1ABC9C', '#F4D03F', '#2C3E70'] },
-    { id: 'pastel',  name: 'Pastel Lembut', mood: 'lembut dan manis',              colors: ['#F8BBD0', '#FFE082', '#A5D6A7', '#B39DDB'] },
-    { id: 'royal',   name: 'Royal',        mood: 'berani dan dalam',               colors: ['#2C3E70', '#8E44AD', '#1B6CA8', '#C0392B'] },
-    { id: 'earth',   name: 'Bumi',         mood: 'alami seperti tanah',            colors: ['#8D6E63', '#E67E22', '#2E8B57', '#F4D03F'] },
-    { id: 'mono',    name: 'Monokrom',     mood: 'minimal dan tegas',              colors: ['#2C2C2C', '#8D6E63', '#F5F1E8'] },
-    { id: 'rainbow', name: 'Pelangi Klasik', mood: 'ceria dan ramai',              colors: ['#C0392B', '#E67E22', '#F4D03F', '#2E8B57', '#1B6CA8', '#8E44AD'] }
+    { id: 'ocean',   name: 'Ocean Calm',   name_id: 'Nuansa Laut',  mood: 'calm like the sea',  mood_id: 'tenang seperti laut',  colors: ['#1B6CA8', '#1ABC9C', '#2C3E70', '#F5F1E8'] },
+    { id: 'sunset',  name: 'Sunset',       name_id: 'Senja',        mood: 'warm like a sunset', mood_id: 'hangat seperti senja', colors: ['#E67E22', '#C0392B', '#F4D03F', '#8E44AD'] },
+    { id: 'forest',  name: 'Forest',       name_id: 'Hutan',        mood: 'fresh like a forest', mood_id: 'segar seperti hutan', colors: ['#2E8B57', '#1ABC9C', '#F4D03F', '#2C3E70'] },
+    { id: 'pastel',  name: 'Soft Pastel',  name_id: 'Pastel Lembut', mood: 'soft and sweet',      mood_id: 'lembut dan manis',    colors: ['#F8BBD0', '#FFE082', '#A5D6A7', '#B39DDB'] },
+    { id: 'royal',   name: 'Royal',        name_id: 'Royal',        mood: 'bold and deep',        mood_id: 'berani dan dalam',    colors: ['#2C3E70', '#8E44AD', '#1B6CA8', '#C0392B'] },
+    { id: 'earth',   name: 'Earth',        name_id: 'Bumi',         mood: 'natural like soil',    mood_id: 'alami seperti tanah', colors: ['#8D6E63', '#E67E22', '#2E8B57', '#F4D03F'] },
+    { id: 'mono',    name: 'Monochrome',   name_id: 'Monokrom',     mood: 'minimal and bold',     mood_id: 'minimal dan tegas',   colors: ['#2C2C2C', '#8D6E63', '#F5F1E8'] },
+    { id: 'rainbow', name: 'Classic Rainbow', name_id: 'Pelangi Klasik', mood: 'cheerful and busy', mood_id: 'ceria dan ramai', colors: ['#C0392B', '#E67E22', '#F4D03F', '#2E8B57', '#1B6CA8', '#8E44AD'] }
   ];
 
   function paletteById(id) {
@@ -298,7 +298,7 @@
       var colors = list.slice(0, count).map(function (x) { return x.hex; });
       if (colors.length === 0) return null;
       while (colors.length < 3) colors.push(BASE_WHITE);
-      return { id: 'photo', name: 'Dari Foto', mood: 'diambil dari foto inspirasi', colors: colors };
+      return { id: 'photo', name: 'From Photo', name_id: 'Dari Foto', mood: 'taken from the inspiration photo', mood_id: 'diambil dari foto inspirasi', colors: colors };
     } catch (e) {
       return null;
     }

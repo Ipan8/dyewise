@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DyeWise — AI Tie-Dye Designer untuk Pengrajin</title>
-<meta name="description" content="DyeWise: tulis brief, dapatkan preview pola tie-dye di mockup kaos, resep pewarna lengkap dengan biaya IDR, dan copy listing toko. Dibuat untuk pengrajin tekstil mikro Indonesia.">
+<title>DyeWise — AI Tie-Dye Designer for Artisans</title>
+<meta name="description" content="DyeWise: type a brief, get a tie-dye pattern preview on a shirt mockup, a complete dye recipe with IDR costs, and shop listing copy. Made for micro textile artisans in Indonesia.">
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231B6CA8'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%231ABC9C'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23F5C518'/%3E%3C/svg%3E">
 </head>
@@ -15,47 +15,47 @@
     <h1>Dye<span>Wise</span></h1>
     <span class="badge">SLAY HACKS 2026</span>
   </header>
-  <p class="tagline">AI tie-dye designer + dye-recipe assistant untuk pengrajin tekstil mikro Indonesia.</p>
+  <p class="tagline">AI tie-dye designer + dye-recipe assistant for micro textile artisans in Indonesia.</p>
 
   <div class="hero">
-    <p><strong>Masalahnya:</strong> pengrajin tie-dye tidak mampu bayar desainer, pola dibuat coba-coba sampai pewarna terbuang, dan listing toko online tanpa visual yang menarik. DyeWise mengubah satu kalimat brief menjadi <strong>pola di kaos, resep pewarna, dan copy listing</strong> — dalam hitungan detik.</p>
+    <p><strong>The problem:</strong> tie-dye artisans can't afford a designer, patterns are made by trial and error until dye is wasted, and online shop listings have no eye-catching visuals. DyeWise turns a single sentence brief into <strong>a pattern on a shirt, a dye recipe, and listing copy</strong> — in seconds.</p>
   </div>
 
   <div class="grid">
     <!-- ============ CONTROLS ============ -->
     <div>
       <section class="card">
-        <h2>1 · Tulis brief kamu</h2>
-        <label class="field" for="brief">Brief bebas (Bahasa Indonesia / English)</label>
-        <textarea id="brief">nuansa laut, tenang, untuk kemeja</textarea>
-        <p class="hint">Contoh: “senja di pantai, hangat”, “pastel lembut untuk bayi”, “pelangi klasik yang ramai”.</p>
+        <h2>1 · Write your brief</h2>
+        <label class="field" for="brief">Free brief (English / Bahasa Indonesia)</label>
+        <textarea id="brief">ocean shades, calm, for a shirt</textarea>
+        <p class="hint">Examples: “sunset at the beach, warm”, “soft pastels for a baby”, “classic rainbow, busy”.</p>
         <div class="btn-row">
-          <button id="generateBtn" class="btn primary" type="button">✦ Generate Desain</button>
+          <button id="generateBtn" class="btn primary" type="button">✦ Generate Design</button>
         </div>
-        <p class="hint">Tekan Ctrl/⌘ + Enter di kotak brief untuk generate.</p>
-        <p id="aiStatus" class="ai-status">Mode AI via server — Generate memakai Gemini tanpa perlu kunci (proxy server). Kalau server AI tidak tersedia, aplikasi tetap jalan dengan mode lokal; kunci Gemini sendiri tetap bisa dipakai sebagai cadangan.</p>
+        <p class="hint">Press Ctrl/⌘ + Enter in the brief box to generate.</p>
+        <p id="aiStatus" class="ai-status">AI via server — Generate uses Gemini with no key needed (server proxy). If the server AI is unavailable, the app still works in local mode; your own Gemini key can still be used as a backup.</p>
 
-        <label class="field" for="geminiKey">Kunci API Gemini sendiri (opsional — cadangan kalau proxy server mati)</label>
+        <label class="field" for="geminiKey">Your own Gemini API key (optional — backup if the server proxy is down)</label>
         <div class="key-row">
           <input type="password" id="geminiKey" placeholder="AIza…" autocomplete="off" spellcheck="false">
-          <button id="saveKeyBtn" class="btn ghost small" type="button">Simpan</button>
-          <button id="clearKeyBtn" class="btn ghost small" type="button">Hapus</button>
+          <button id="saveKeyBtn" class="btn ghost small" type="button">Save</button>
+          <button id="clearKeyBtn" class="btn ghost small" type="button">Clear</button>
         </div>
-        <p class="hint">Kunci tersimpan hanya di browser kamu, tidak dikirim ke mana pun selain API Google. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Dapatkan kunci gratis di Google AI Studio</a>.</p>
+        <p class="hint">The key is stored only in your browser and sent nowhere except Google's API. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a free key at Google AI Studio</a>.</p>
 
-        <label class="field">Teknik lipat</label>
+        <label class="field">Fold technique</label>
         <div id="techniqueRow" class="chips"></div>
 
-        <label class="field">Palet warna</label>
+        <label class="field">Colour palette</label>
         <div id="paletteRow" class="swatch-grid"></div>
 
-        <label class="field" for="intensity">Intensitas warna</label>
+        <label class="field" for="intensity">Colour intensity</label>
         <div class="slider-row">
           <input type="range" id="intensity" min="0.3" max="1" step="0.05" value="0.9">
           <output id="intensityVal">90%</output>
         </div>
 
-        <label class="field" for="shirtSize">Ukuran kaos (berat kain menentukan takaran pewarna)</label>
+        <label class="field" for="shirtSize">Shirt size (fabric weight sets the dye amounts)</label>
         <select id="shirtSize" class="select">
           <option value="S">S — 150 g</option>
           <option value="M">M — 165 g</option>
@@ -65,10 +65,10 @@
         </select>
 
         <div class="btn-row">
-          <button id="shuffleBtn" class="btn ghost" type="button">🎲 Acak pola</button>
+          <button id="shuffleBtn" class="btn ghost" type="button">🎲 Randomise pattern</button>
         </div>
 
-        <label class="field">Atau upload foto inspirasi</label>
+        <label class="field">Or upload an inspiration photo</label>
         <div class="upload">
           <input type="file" id="photoInput" accept="image/*">
         </div>
@@ -80,64 +80,64 @@
     <!-- ============ PREVIEW + OUTPUT ============ -->
     <div>
       <section class="card mockup-wrap">
-        <h2 style="text-align:left">2 · Preview di mockup kaos</h2>
+        <h2 style="text-align:left">2 · Preview on the shirt mockup</h2>
         <canvas id="mockup" width="640" height="640"></canvas>
         <p id="designMeta" class="design-meta"></p>
         <div class="btn-row" style="justify-content:center">
-          <button id="downloadBtn" class="btn ghost" type="button">⬇ Unduh gambar (PNG)</button>
-          <button id="saveDesignBtn" class="btn ghost" type="button">💾 Simpan desain</button>
-          <button id="shareDesignBtn" class="btn ghost" type="button">🔗 Bagikan desain</button>
+          <button id="downloadBtn" class="btn ghost" type="button">⬇ Download image (PNG)</button>
+          <button id="saveDesignBtn" class="btn ghost" type="button">💾 Save design</button>
+          <button id="shareDesignBtn" class="btn ghost" type="button">🔗 Share design</button>
         </div>
         <p id="saveNote" class="hint" style="text-align:center"></p>
       </section>
 
       <section class="card ai-preview-card">
-        <h2 style="text-align:left">Preview gambar AI (Pollinations)</h2>
-        <p class="muted">Gambar alternatif dari AI — tanpa kunci, dibuat dari brief + palet + teknik saat ini.</p>
-        <img id="aiPreviewImg" class="ai-preview" alt="Preview gambar AI dari Pollinations" hidden>
+        <h2 style="text-align:left">AI image preview (Pollinations)</h2>
+        <p class="muted">An alternative AI image — no key needed, made from the current brief + palette + technique.</p>
+        <img id="aiPreviewImg" class="ai-preview" alt="AI image preview from Pollinations" hidden>
         <p id="aiPreviewNote" class="hint"></p>
         <div class="btn-row" style="justify-content:center">
-          <button id="aiPreviewBtn" class="btn ghost" type="button">🖼 Buat preview gambar AI</button>
+          <button id="aiPreviewBtn" class="btn ghost" type="button">🖼 Make AI image preview</button>
         </div>
       </section>
 
       <section class="card recipe-card">
-        <h2>3 · Resep pewarna</h2>
-        <div id="recipeCard"><p class="muted">Memuat resep…</p></div>
+        <h2>3 · Dye recipe</h2>
+        <div id="recipeCard"><p class="muted">Loading recipe…</p></div>
         <div class="btn-row">
-          <button id="copyRecipeBtn" class="btn ghost small" type="button">📋 Salin resep</button>
-          <button id="printRecipeBtn" class="btn ghost small" type="button">🖨 Cetak resep</button>
+          <button id="copyRecipeBtn" class="btn ghost small" type="button">📋 Copy recipe</button>
+          <button id="printRecipeBtn" class="btn ghost small" type="button">🖨 Print recipe</button>
         </div>
       </section>
 
       <section class="card listing-card">
-        <h2>4 · Copy listing toko</h2>
-        <p class="muted">Siap tempel ke marketplace. Copy ditulis AI dari brief + desain (via server, tanpa perlu kunci); kalau server AI tidak tersedia, memakai template.</p>
-        <div class="listing-head"><span>Bahasa Indonesia</span>
-          <button class="btn ghost small" type="button" data-copy="listingId">Salin</button>
-        </div>
-        <textarea id="listingId" class="listing" readonly></textarea>
+        <h2>4 · Shop listing copy</h2>
+        <p class="muted">Ready to paste into a marketplace. The copy is written by AI from the brief + design (via the server, no key needed); if the server AI is unavailable, a template is used.</p>
         <div class="listing-head"><span>English</span>
-          <button class="btn ghost small" type="button" data-copy="listingEn">Salin</button>
+          <button class="btn ghost small" type="button" data-copy="listingEn">Copy</button>
         </div>
         <textarea id="listingEn" class="listing" readonly></textarea>
+        <div class="listing-head"><span>Bahasa Indonesia</span>
+          <button class="btn ghost small" type="button" data-copy="listingId">Copy</button>
+        </div>
+        <textarea id="listingId" class="listing" readonly></textarea>
       </section>
 
       <section class="card gallery-card">
-        <h2>5 · Desain tersimpan</h2>
-        <p class="muted">Simpan desain favorit di browser ini (maks 12). Buka lagi kapan pun, atau bagikan lewat link — link berisi desainnya, tanpa akun dan tanpa server.</p>
+        <h2>5 · Saved designs</h2>
+        <p class="muted">Save favourite designs in this browser (max 12). Reopen them any time, or share via link — the link contains the design, no account and no server needed.</p>
         <div id="galleryList" class="gallery"></div>
-        <p id="galleryEmpty" class="hint">Belum ada desain tersimpan. Buat desain di atas, lalu tekan “💾 Simpan desain”.</p>
+        <p id="galleryEmpty" class="hint">No saved designs yet. Create a design above, then press “💾 Save design”.</p>
         <div class="btn-row" style="justify-content:center">
-          <button id="clearGalleryBtn" class="btn ghost small" type="button">Hapus semua tersimpan</button>
+          <button id="clearGalleryBtn" class="btn ghost small" type="button">Delete all saved</button>
         </div>
       </section>
     </div>
   </div>
 
   <footer>
-    <p>DyeWise — entry solo Ipan8 untuk <strong>SLAY HACKS 2026</strong> (Devpost). Dibangun untuk bisnis nyata: <strong>Landoo Tie-Dye, Klaten</strong>.</p>
-    <p>Teknologi: HTML/CSS/JS vanilla · pola prosedural di canvas · resep deterministik (harga IDR) · AI Gemini 3 Flash + Pollinations.</p>
+    <p>DyeWise — solo entry by Ipan8 for <strong>SLAY HACKS 2026</strong> (Devpost). Built for a real business: <strong>Landoo Tie-Dye, Klaten</strong>.</p>
+    <p>Tech: vanilla HTML/CSS/JS · procedural patterns on canvas · deterministic recipes (IDR prices) · Gemini 3 Flash AI + Pollinations.</p>
   </footer>
 
 </div>

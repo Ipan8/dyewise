@@ -5,7 +5,7 @@ Solo entry by Ipan8. Status: SCAFFOLDING (strategy approved, prebuild-gate PASS 
 
 ## What it is
 
-An AI design assistant for Indonesian micro textile artisans (tie-dye). A customer or artisan types a free-text brief ("nuansa laut, tenang, untuk kemeja") or uploads an inspiration photo, and DyeWise returns:
+An AI design assistant for Indonesian micro textile artisans (tie-dye). A customer or artisan types a free-text brief ("ocean shades, calm, for a shirt") or uploads an inspiration photo, and DyeWise returns:
 
 1. **A tie-dye pattern preview** rendered on a shirt mockup (procedural canvas generator + AI image preview).
 2. **A complete dye recipe** — colours + mixing ratios, folding technique, soak time, and cost estimate in IDR — that a real artisan can follow.

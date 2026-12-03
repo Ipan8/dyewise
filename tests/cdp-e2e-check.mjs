@@ -78,7 +78,7 @@ async function main() {
   for (let i = 0; i < 30; i++) {
     await sleep(2000);
     status = await evaljs(`document.getElementById('aiStatus').textContent`);
-    if (status.indexOf('berpikir') === -1) break;
+    if (status.indexOf('thinking') === -1) break;
   }
   out.aiStatusAfterGenerate = status;
   out.designMeta = await evaljs(`document.getElementById('designMeta').textContent`);

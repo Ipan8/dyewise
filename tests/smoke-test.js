@@ -69,7 +69,7 @@ t('recipe base dose 5.13 g (spiral/ocean/90%/L)', approx(baseTotal, 5.13, 0.06),
 t('suggested price is multiple of Rp 5.000', recipe.suggestedPriceIdr % 5000 === 0, String(recipe.suggestedPriceIdr));
 t('formatIDR(17148)', R.formatIDR(17148) === 'Rp 17.148', R.formatIDR(17148));
 var txt = R.recipeText(recipe);
-t('recipeText has header + technique', txt.indexOf('RESEP PEWARNA') !== -1 && txt.indexOf('Spiral') !== -1);
+t('recipeText has header + technique', txt.indexOf('DYE RECIPE') !== -1 && txt.indexOf('Spiral') !== -1);
 var listing = L.buildListing({ brief: 'nuansa laut', technique: recipe.technique, palette: ocean, recipe: recipe });
 t('listing ID has title + price', listing.id.indexOf('KAOS TIE-DYE') !== -1 && listing.id.indexOf('Rp ') !== -1);
 t('listing EN has title', listing.en.indexOf('HANDMADE TIE-DYE') !== -1);
@@ -119,12 +119,12 @@ t('nearest-dye match for pastel hex', !!near && near.approx === true && near.id 
   near ? near.id + ' approx=' + near.approx : 'null');
 t('exact dye hex is not approx', R.dyeByHex('#1B6CA8').approx === false);
 
-var soakIdx = recipe.steps.findIndex(function (s) { return s.indexOf('soda abu') !== -1; });
-var bottleIdx = recipe.steps.findIndex(function (s) { return s.indexOf('botol semprot') !== -1; });
+var soakIdx = recipe.steps.findIndex(function (s) { return s.indexOf('soda ash') !== -1; });
+var bottleIdx = recipe.steps.findIndex(function (s) { return s.indexOf('squeeze bottle') !== -1; });
 t('pre-soak step comes before dye-mixing step', soakIdx !== -1 && bottleIdx !== -1 && soakIdx < bottleIdx,
   'soak=' + soakIdx + ' bottle=' + bottleIdx);
-t('recipeText mentions ideal 24 h + salt note', txt.indexOf('ideal 24 jam') !== -1 &&
-  txt.indexOf('Garam hanya untuk') !== -1);
+t('recipeText mentions ideal 24 h + salt note', txt.indexOf('ideal 24 h') !== -1 &&
+  txt.indexOf('Salt is only for') !== -1);
 
 t('print stylesheet hides controls, shows recipe only', css.indexOf('@media print') !== -1 &&
   css.indexOf('.mockup-wrap') !== -1 && css.indexOf('.listing-card') !== -1);

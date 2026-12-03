@@ -1,1 +1,125 @@
-{"meta":{"note":"Teknik lipat tie-dye klasik. soak_hours = lama batching (kaos dibungkus plastik setelah dioles pewarna). Dharma Trading: minimal 4 jam, ideal 24 jam untuk warna paling pekat — di bawah 8 jam sebagian besar molekul pewarna belum berikatan dan warna luntur saat bilas. dye_percent = persen berat kain yang jadi pewarna (menentukan takaran gram); 2–5% owf menurut panduan Procion MX.","source":"Dharma Trading tie-dye instructions + pburch.net, dibaca 2 Des 2026"},"techniques":[{"desc_en":"The classic swirl — the shirt is twisted from a single point into a spiral.","desc_id":"Pusaran klasik — kaos dipilin dari satu titik hingga membentuk pusaran.","difficulty":"Mudah","dye_percent":0.03,"fold_steps":["Letakkan kaos rata di meja, bagian depan menghadap atas.","Jepit titik tengah kaos (atau titik pusaran yang diinginkan) dengan dua jari.","Pilin kaos searah jarum jam hingga membentuk cakram padat.","Ikat cakram dengan 3 karet gelang membentuk 6 segmen seperti pizza."],"id":"spiral","name_en":"Spiral","name_id":"Spiral","soak_hours":{"max":24,"min":8}},{"desc_en":"Concentric rings from a single point — a target effect.","desc_id":"Lingkaran konsentris dari satu titik — efek target.","difficulty":"Mudah","dye_percent":0.025,"fold_steps":["Jepit satu titik kaos dan tarik ke atas membentuk kerucut.","Ikat karet gelang pada beberapa titik sepanjang kerucut.","Setiap segmen di antara karet akan menjadi satu cincin warna."],"id":"bullseye","name_en":"Bullseye","name_id":"Bullseye (Mata Sapi)","soak_hours":{"max":24,"min":8}},{"desc_en":"Straight stripes from accordion folds.","desc_id":"Garis-garis lurus dari lipatan akordeon.","difficulty":"Mudah","dye_percent":0.025,"fold_steps":["Lipat kaos seperti akordeon (lipat bolak-balik) secara vertikal atau diagonal.","Ikat dengan karet gelang tiap 4–5 cm.","Oleskan warna bergantian pada tiap segmen."],"id":"stripes","name_en":"Stripes","name_id":"Stripes (Garis)","soak_hours":{"max":24,"min":8}},{"desc_en":"The shirt is scrunched at random — an organic marble-like pattern.","desc_id":"Kaos diremas acak — pola organik seperti marmer.","difficulty":"Sangat mudah","dye_percent":0.04,"fold_steps":["Remas kaos menjadi gumpalan longgar, jangan terlalu padat.","Ikat longgar dengan 2–3 karet gelang agar gumpalan tetap utuh.","Teteskan warna secara acak di permukaan gumpalan."],"id":"crumple","name_en":"Crumple","name_id":"Crumple (Remas)","soak_hours":{"max":24,"min":12}},{"desc_en":"Triangle folds clamped between boards — classic Japanese geometric pattern.","desc_id":"Lipat segitiga lalu dijepit papan — pola geometris khas Jepang.","difficulty":"Sedang","dye_percent":0.03,"fold_steps":["Lipat kaos menjadi segitiga sama sisi (lipat dua, lalu lipat lagi).","Jepit segitiga di antara dua papan/kardus, ikat kuat dengan karet.","Celupkan ke pewarna — bagian terjepit tetap putih membentuk pola geometris."],"id":"shibori","name_en":"Shibori Itajime","name_id":"Shibori Itajime","soak_hours":{"max":24,"min":8}}]}
+{
+  "meta": {
+    "note": "Classic tie-dye fold techniques. soak_hours = batching time (shirt wrapped in plastic after the dye is applied). Dharma Trading: minimum 4 hours, ideal 24 hours for the deepest colour — below 8 hours most dye molecules have not bonded yet and the colour washes out on rinse. dye_percent = percent of fabric weight that becomes dye (sets the gram amounts); 2–5% owf per the Procion MX guide.",
+    "source": "Dharma Trading tie-dye instructions + pburch.net, read 2 Dec 2026"
+  },
+  "techniques": [
+    {
+      "desc_en": "The classic swirl — the shirt is twisted from a single point into a spiral.",
+      "desc_id": "Pusaran klasik — kaos dipilin dari satu titik hingga membentuk pusaran.",
+      "difficulty": "Mudah",
+      "dye_percent": 0.03,
+      "fold_steps": [
+        "Letakkan kaos rata di meja, bagian depan menghadap atas.",
+        "Jepit titik tengah kaos (atau titik pusaran yang diinginkan) dengan dua jari.",
+        "Pilin kaos searah jarum jam hingga membentuk cakram padat.",
+        "Ikat cakram dengan 3 karet gelang membentuk 6 segmen seperti pizza."
+      ],
+      "id": "spiral",
+      "name_en": "Spiral",
+      "name_id": "Spiral",
+      "soak_hours": {
+        "max": 24,
+        "min": 8
+      },
+      "fold_steps_en": [
+        "Lay the shirt flat on a table, front side up.",
+        "Pinch the centre of the shirt (or the swirl point you want) with two fingers.",
+        "Twist the shirt clockwise until it forms a tight disc.",
+        "Tie the disc with 3 rubber bands to make 6 segments, like a pizza."
+      ]
+    },
+    {
+      "desc_en": "Concentric rings from a single point — a target effect.",
+      "desc_id": "Lingkaran konsentris dari satu titik — efek target.",
+      "difficulty": "Mudah",
+      "dye_percent": 0.025,
+      "fold_steps": [
+        "Jepit satu titik kaos dan tarik ke atas membentuk kerucut.",
+        "Ikat karet gelang pada beberapa titik sepanjang kerucut.",
+        "Setiap segmen di antara karet akan menjadi satu cincin warna."
+      ],
+      "id": "bullseye",
+      "name_en": "Bullseye",
+      "name_id": "Bullseye (Mata Sapi)",
+      "soak_hours": {
+        "max": 24,
+        "min": 8
+      },
+      "fold_steps_en": [
+        "Pinch one point of the shirt and pull it up into a cone.",
+        "Tie rubber bands at several points along the cone.",
+        "Each segment between the bands becomes one ring of colour."
+      ]
+    },
+    {
+      "desc_en": "Straight stripes from accordion folds.",
+      "desc_id": "Garis-garis lurus dari lipatan akordeon.",
+      "difficulty": "Mudah",
+      "dye_percent": 0.025,
+      "fold_steps": [
+        "Lipat kaos seperti akordeon (lipat bolak-balik) secara vertikal atau diagonal.",
+        "Ikat dengan karet gelang tiap 4–5 cm.",
+        "Oleskan warna bergantian pada tiap segmen."
+      ],
+      "id": "stripes",
+      "name_en": "Stripes",
+      "name_id": "Stripes (Garis)",
+      "soak_hours": {
+        "max": 24,
+        "min": 8
+      },
+      "fold_steps_en": [
+        "Fold the shirt like an accordion (back and forth), vertically or diagonally.",
+        "Tie with a rubber band every 4–5 cm.",
+        "Apply colours in turn on each segment."
+      ]
+    },
+    {
+      "desc_en": "The shirt is scrunched at random — an organic marble-like pattern.",
+      "desc_id": "Kaos diremas acak — pola organik seperti marmer.",
+      "difficulty": "Sangat mudah",
+      "dye_percent": 0.04,
+      "fold_steps": [
+        "Remas kaos menjadi gumpalan longgar, jangan terlalu padat.",
+        "Ikat longgar dengan 2–3 karet gelang agar gumpalan tetap utuh.",
+        "Teteskan warna secara acak di permukaan gumpalan."
+      ],
+      "id": "crumple",
+      "name_en": "Crumple",
+      "name_id": "Crumple (Remas)",
+      "soak_hours": {
+        "max": 24,
+        "min": 12
+      },
+      "fold_steps_en": [
+        "Scrunch the shirt into a loose bundle — not too tight.",
+        "Tie loosely with 2–3 rubber bands so the bundle holds together.",
+        "Drip colours randomly over the surface of the bundle."
+      ]
+    },
+    {
+      "desc_en": "Triangle folds clamped between boards — classic Japanese geometric pattern.",
+      "desc_id": "Lipat segitiga lalu dijepit papan — pola geometris khas Jepang.",
+      "difficulty": "Sedang",
+      "dye_percent": 0.03,
+      "fold_steps": [
+        "Lipat kaos menjadi segitiga sama sisi (lipat dua, lalu lipat lagi).",
+        "Jepit segitiga di antara dua papan/kardus, ikat kuat dengan karet.",
+        "Celupkan ke pewarna — bagian terjepit tetap putih membentuk pola geometris."
+      ],
+      "id": "shibori",
+      "name_en": "Shibori Itajime",
+      "name_id": "Shibori Itajime",
+      "soak_hours": {
+        "max": 24,
+        "min": 8
+      },
+      "fold_steps_en": [
+        "Fold the shirt into an equilateral triangle (fold in half, then fold again).",
+        "Clamp the triangle between two boards or pieces of cardboard and tie tightly with rubber bands.",
+        "Dip it into the dye — the clamped parts stay white, forming a geometric pattern."
+      ]
+    }
+  ]
+}

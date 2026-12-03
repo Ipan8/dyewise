@@ -68,7 +68,7 @@ async function main() {
   for (let i = 0; i < 30; i++) {
     await sleep(2000);
     status = await page.evaluate(() => document.getElementById('aiStatus').textContent);
-    if (status.indexOf('berpikir') === -1) break;
+    if (status.indexOf('thinking') === -1) break;
   }
   out.aiStatusAfterGenerate = status;
   out.designMeta = await page.evaluate(() => document.getElementById('designMeta').textContent);
@@ -98,7 +98,7 @@ async function main() {
   for (let i = 0; i < 30; i++) {
     await sleep(2000);
     status = await page.evaluate(() => document.getElementById('aiStatus').textContent);
-    if (status.indexOf('berpikir') === -1) break;
+    if (status.indexOf('thinking') === -1) break;
   }
   out.aiStatusSecondGenerate = status;
   await page.click('#saveDesignBtn');
@@ -155,7 +155,7 @@ async function main() {
       for (let i = 0; i < 30; i++) {
         await sleep(2000);
         status = await page.evaluate(() => document.getElementById('aiStatus').textContent);
-        if (status.indexOf('berpikir') === -1) break;
+        if (status.indexOf('thinking') === -1) break;
       }
       out.aiStatusMobile390 = status;
       await sleep(1500);
@@ -174,7 +174,7 @@ async function main() {
   if (out.galleryCountAfter2Saves !== 2) { console.error('E2E FAIL: gallery should show 2 items, got ' + out.galleryCountAfter2Saves); process.exit(1); }
   if (out.galleryCountAfterDelete !== 1) { console.error('E2E FAIL: gallery should show 1 item after delete, got ' + out.galleryCountAfterDelete); process.exit(1); }
   if (!out.shareUrlHasHash) { console.error('E2E FAIL: share URL has no #d= hash'); process.exit(1); }
-  if (out.sharedDesignLoaded.note.indexOf('dari link') === -1) { console.error('E2E FAIL: shared design did not load from #d= hash'); process.exit(1); }
+  if (out.sharedDesignLoaded.note.indexOf('Shared design loaded') === -1) { console.error('E2E FAIL: shared design did not load from #d= hash'); process.exit(1); }
   if (bad.length) { console.error('E2E FAIL: overflow at ' + bad.join(', ')); process.exit(1); }
   if (errors.length) { console.error('E2E FAIL: JS errors: ' + JSON.stringify(errors)); process.exit(1); }
   if (firstPartyFails.length) { console.error('E2E FAIL: first-party requests failed: ' + JSON.stringify(firstPartyFails)); process.exit(1); }
