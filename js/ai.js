@@ -295,7 +295,12 @@
       if (timer) clearTimeout(timer);
       return res.json().then(function (data) {
         if (!res.ok) {
-          var msg = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + res.status);
+          /* The proxy returns { error: '<string>' } — a string, not an
+           * object with .message. Read both shapes so the real cause
+           * (e.g. upstream Gemini 503 vs missing server key) reaches the UI
+           * instead of a bare 'HTTP 503'. */
+          var errVal = data && data.error;
+          var msg = (errVal && (errVal.message || errVal)) || ('HTTP ' + res.status);
           throw new Error('Proxy AI error ' + res.status + ': ' + msg);
         }
         return textFromGeminiResponse(data, res.status);

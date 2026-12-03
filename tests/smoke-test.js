@@ -249,6 +249,19 @@ function runDay4Async() {
       restore(); t('proxy: 503 error surfaces with status', e.message.indexOf('503') !== -1, e.message);
     });
   });
+  /* 2b. Proxy string error surfaces its message (proxy returns {error:'<string>'}). */
+  chain = chain.then(function () {
+    var restore = stubFetch(function () {
+      return Promise.resolve({ status: 503, ok: false, json: function () {
+        return Promise.resolve({ error: 'Gemini error 503: The model is overloaded. Please try again later.' });
+      } });
+    });
+    return AI.callGeminiProxy([{ text: 'x' }]).then(function () {
+      restore(); t('proxy: 503 string error surfaces its message', false, 'should have rejected');
+    }).catch(function (e) {
+      restore(); t('proxy: 503 string error surfaces its message', e.message.indexOf('overloaded') !== -1, e.message);
+    });
+  });
   /* 3. With a key, the default transport stays direct to Google. */
   chain = chain.then(function () {
     var seen = [];
