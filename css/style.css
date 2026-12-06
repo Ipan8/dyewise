@@ -230,3 +230,14 @@ select.select {
   .card { border: none; box-shadow: none; padding: 0; }
   .card h2::before { content: "DyeWise — "; }
 }
+
+/* ---------- "Made for a real shop" strip (post-judge fix, 6 Dec) ---------- */
+.real-shop { margin-top: 18px; }
+.real-shop-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 4px; }
+.real-shop-photos figure { margin: 0; min-width: 0; }
+.real-shop-photos img { width: 100%; height: auto; display: block; border-radius: 8px; }
+.real-shop-photos figcaption { font-size: 0.82rem; color: var(--muted); text-align: center; margin-top: 6px; }
+.real-shop-link { text-align: center; margin: 10px 0 2px; }
+@media (max-width: 480px) {
+  .real-shop-photos { grid-template-columns: 1fr; }
+}

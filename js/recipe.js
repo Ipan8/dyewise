@@ -270,7 +270,8 @@
     });
     lines.push('');
     lines.push('Total material cost: ' + recipe.totalCostFormatted);
-    lines.push('Suggested retail price: ' + formatIDR(recipe.suggestedPriceIdr));
+    lines.push('Suggested retail price (materials-based estimate): ' + formatIDR(recipe.suggestedPriceIdr));
+    lines.push('Landoo Tie-Dye shop price (reference): Rp 150.000 / shirt');
     lines.push('');
     lines.push('Notes:');
     recipe.notes.forEach(function (n) { lines.push('- ' + n); });

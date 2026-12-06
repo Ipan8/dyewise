@@ -26,6 +26,8 @@ FILES = [
     "data/dyes.json",
     "data/techniques.json",
     "api/gemini.js",
+    "assets/photos/landoo-spiral-01.jpg",
+    "assets/photos/landoo-koala-02.jpg",
 ]
 
 
@@ -40,6 +42,23 @@ def call_tool(name, args):
         sys.exit(1)
 
 
+def upload_ok(res):
+    """True when the upload_file tool reports success.
+    Old format: top-level {"ok": true}. Current format: the success flag
+    is nested — {"content": [{"text": "{\"result\": {\"uploaded\": true}}"}]}.
+    Accept either, so a format change can't abort a good deploy again."""
+    if res.get("ok") is True:
+        return True
+    try:
+        content = res.get("content") or []
+        if content:
+            inner = json.loads(content[0].get("text", "{}"))
+            return (inner.get("result") or {}).get("uploaded") is True
+    except Exception:
+        pass
+    return False
+
+
 recs = []
 for rel in FILES:
     fp = os.path.join(HERE, rel)
@@ -48,7 +67,7 @@ for rel in FILES:
             "requestBody": base64.b64encode(data).decode(),
             "xVercelDigest": hashlib.sha1(data).hexdigest()}
     res = call_tool("upload_file", args)
-    if res.get("ok") is not True:
+    if not upload_ok(res):
         print("UPLOAD FAIL:", rel, json.dumps(res)[:800])
         sys.exit(1)
     recs.append({"file": rel, "sha": hashlib.sha1(data).hexdigest(),

@@ -117,7 +117,8 @@
       '<h3>Dye Recipe <span class="pill">' + escapeHtml(recipe.technique.name_en) + '</span></h3>' +
       '<ul class="ingredients">' + rows + aux + '</ul>' +
       '<div class="costline"><span>Total material cost</span><strong>' + recipe.totalCostFormatted + '</strong></div>' +
-      '<div class="costline sub"><span>Suggested retail price</span><strong>' + R.formatIDR(recipe.suggestedPriceIdr) + '</strong></div>' +
+      '<div class="costline sub"><span>Suggested retail price (materials-based estimate)</span><strong>' + R.formatIDR(recipe.suggestedPriceIdr) + '</strong></div>' +
+      '<div class="costline sub"><span>Landoo Tie-Dye shop price (reference)</span><strong>Rp 150.000 / shirt</strong></div>' +
       '<ol class="steps">' + steps + '</ol>' +
       '<p class="fineprint notes">' + recipe.notes.map(escapeHtml).join('<br>') + '</p>' +
       '<p class="fineprint">Cotton tee ' + recipe.shirtWeightGrams + ' g (size ' + recipe.shirtSize + ') · ' +

@@ -35,7 +35,8 @@
       'Bahan: kaos katun ' + recipe.shirtWeightGrams + ' g, pewarna reaktif (tahan luntur, aman dicuci).',
       'Perawatan: cuci dengan air dingin, jangan gunakan pemutih, jemur di tempat teduh.',
       '',
-      'Harga: ' + price + ' (belum termasuk ongkir).',
+      'Harga saran (estimasi biaya bahan): ' + price + ' (belum termasuk ongkir).',
+      'Harga kaos di toko Landoo Tie-Dye: Rp 150.000.',
       'Tersedia ukuran S–XL. Chat dulu untuk ukuran & warna custom.',
       '',
       '#tiedye #kaostiedye #handmade #lokal #LandooTieDye'
@@ -50,7 +51,8 @@
       'Material: ' + recipe.shirtWeightGrams + ' g cotton tee, reactive dyes (colourfast, wash-safe).',
       'Care: cold wash, no bleach, dry in the shade.',
       '',
-      'Price: ' + price + ' (shipping not included).',
+      'Suggested price (materials-based estimate): ' + price + ' (shipping not included).',
+      'Landoo Tie-Dye shop price (reference): Rp 150,000 / shirt.',
       'Sizes S–XL. Message us for custom sizes & colours.',
       '',
       '#tiedye #handmade #local'
