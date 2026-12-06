@@ -48,14 +48,22 @@
     var prompt = AI.pollinationsPrompt(state.brief, palette, state.technique);
     var url = AI.pollinationsUrl(prompt, { seed: state.seed % 100000 });
     els.aiPreviewNote.textContent = 'Loading AI preview…';
-    els.aiPreviewImg.hidden = false;
-    els.aiPreviewImg.onload = function () {
+    els.aiPreviewImg.hidden = true;
+    fetch(url).then(function (res) {
+      if (!res.ok) { throw new Error('Pollinations HTTP ' + res.status); }
+      return res.blob();
+    }).then(function (blob) {
+      if (els.aiPreviewImg.src && els.aiPreviewImg.src.indexOf('blob:') === 0) {
+        URL.revokeObjectURL(els.aiPreviewImg.src);
+      }
+      els.aiPreviewImg.src = URL.createObjectURL(blob);
+      els.aiPreviewImg.hidden = false;
       els.aiPreviewNote.textContent = 'AI preview from Pollinations (flux model) — an alternative to the procedural pattern above.';
-    };
-    els.aiPreviewImg.onerror = function () {
-      els.aiPreviewNote.textContent = 'AI preview failed to load — check your internet connection, then try again.';
-    };
-    els.aiPreviewImg.src = url;
+    }).catch(function () {
+      els.aiPreviewImg.hidden = true;
+      els.aiPreviewImg.removeAttribute('src');
+      els.aiPreviewNote.textContent = 'AI preview unavailable right now (rate limit) — try again in a moment. The procedural pattern above is your design preview.';
+    });
   }
 
   function applyAiDesign(design) {
